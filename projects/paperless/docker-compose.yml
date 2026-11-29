@@ -74,7 +74,7 @@ services:
 
   db:
     container_name: paperless-db
-    image: postgres:16
+    image: postgres:19
     deploy:
       resources:
         limits:
