@@ -1,0 +1,52 @@
+services:
+  paperless-gpt:
+    image: icereed/paperless-gpt:v0.31.0
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 512M
+    environment:
+      PAPERLESS_BASE_URL: "http://paperless:8000"
+      PAPERLESS_API_TOKEN: ${PAPERLESS_API_TOKEN}
+      PAPERLESS_PUBLIC_URL: https://${PAPERLESS_URL}
+      MANUAL_TAG: "paperless-gpt"
+      AUTO_TAG: "paperless-gpt-auto"
+      FAIL_TAG: "paperless-gpt-failed"
+
+      # Provider
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL}
+
+      # LLM (titles, tags, correspondents)
+      LLM_PROVIDER: ${LLM_PROVIDER}
+      LLM_MODEL: ${LLM_MODEL}
+      LLM_LANGUAGE: ${LLM_LANGUAGE}
+
+      # OCR
+      OCR_PROVIDER: ${OCR_PROVIDER}
+      VISION_LLM_PROVIDER: ${VISION_LLM_PROVIDER}
+      VISION_LLM_MODEL: ${VISION_LLM_MODEL}
+      OCR_PROCESS_MODE: "image"
+
+      CREATE_LOCAL_HOCR: "false"
+      CREATE_LOCAL_PDF: "false"
+      PDF_UPLOAD: "false"
+      PDF_REPLACE: "false"
+
+      AUTO_OCR_TAG: "paperless-gpt-ocr-auto"
+      OCR_LIMIT_PAGES: "5"
+      OCR_MAX_RETRIES: "3"
+      LOG_LEVEL: ${LOG_LEVEL}
+    volumes:
+      - paperlessgpt_prompts:/app/prompts
+    networks:
+      - dokploy-network
+
+volumes:
+  paperlessgpt_prompts:
+
+networks:
+  dokploy-network:
+    external: true
