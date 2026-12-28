@@ -41,11 +41,15 @@ services:
       LOG_LEVEL: ${LOG_LEVEL}
     volumes:
       - paperlessgpt_prompts:/app/prompts
+      - paperlessgpt_config:/app/config
+      - paperlessgpt_db:/app/db
     networks:
       - dokploy-network
 
 volumes:
   paperlessgpt_prompts:
+  paperlessgpt_config:
+  paperlessgpt_db:
 
 networks:
   dokploy-network:
