@@ -19,7 +19,7 @@ services:
     volumes:
       - config:/config
       - metadata:/metadata
-      - /opt/media/seedbox/media:/audiobooks:ro
+      - /opt/media/seedbox/media:/audiobooks
 
 volumes:
   config: {}
