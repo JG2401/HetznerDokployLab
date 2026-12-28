@@ -117,3 +117,10 @@ updates:
       interval: "weekly"
     labels:
       - "uptime-kuma"
+  #paperless-gpt
+  - package-ecosystem: "docker-compose"
+    directory: "/projects/paperless-gpt"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "paperless"
